@@ -1,0 +1,26 @@
+// @version=5
+strategy("Clean Auto Strategy (No Edits)", overlay=true, calc_on_every_tick=true, initial_capital=10000, commission_type=strategy.commission.cash_per_order, commission_value=0.00, pyramiding=0, default_qty_type=strategy.fixed, default_qty_value=1)
+
+// === Inputs (minimal to avoid edits) ===
+useEMA = input.bool(true, "Use EMA Filter")
+fastLen = input.int(9, "Fast EMA", minval=1)
+slowLen = input.int(21, "Slow EMA", minval=2)
+rsiLen  = input.int(14, "RSI Length", minval=1)
+rsiOB   = input.int(70, "RSI Overbought", minval=50)
+rsiOS   = input.int(30, "RSI Oversold", minval=1)
+
+emaFast = ta.ema(close, fastLen)
+emaSlow = ta.ema(close, slowLen)
+rsi     = ta.rsi(close, rsiLen)
+
+longCond  = (emaFast > emaSlow or not useEMA) and ta.crossover(rsi, rsiOS)
+shortCond = (emaFast < emaSlow or not useEMA) and ta.crossunder(rsi, rsiOB)
+
+if (longCond)
+    strategy.entry("BUY", strategy.long, comment="BUY")
+if (shortCond)
+    strategy.entry("SELL", strategy.short, comment="SELL")
+
+// Alert message uses placeholders consumed by webhook
+alertcondition(longCond, title="Go Long", message='{ "symbol": "{{ticker}}", "side": "buy", "qty": 0.01, "price": {{close}}, "order_id": "BUY-{{bar_index}}" }')
+alertcondition(shortCond, title="Go Short", message='{ "symbol": "{{ticker}}", "side": "sell", "qty": 0.01, "price": {{close}}, "order_id": "SELL-{{bar_index}}" }')

@@ -1,0 +1,24 @@
+{
+  "name": "coinbase-webhook-final",
+  "version": "1.0.0",
+  "description": "Final, no-edits-needed TradingView \u2192 Webhook (Render) \u2192 Coinbase paper/live trading + dashboard.",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "NODE_ENV=development node server/index.js",
+    "postinstall": "node -e \"try{require('fs').mkdirSync('server/data',{recursive:true});}catch(e){}\""
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.1"
+  }
+}

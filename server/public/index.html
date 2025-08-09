@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trading Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Crypto Trading Dashboard</h1>
+    <div id="mode"></div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h2>Balance</h2>
+      <div id="balance">$0</div>
+    </div>
+    <div class="card">
+      <h2>Open Positions</h2>
+      <div id="positions"></div>
+    </div>
+  </section>
+
+  
+  <section class="card">
+    <h2>Quick Test (Paper Only)</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+      <input id="pp" placeholder="Passphrase (if set)" />
+      <input id="sym" placeholder="Symbol (e.g., BTCUSD)" value="BTCUSD" />
+      <input id="qty" placeholder="Qty" type="number" step="0.0001" value="0.01" />
+      <input id="price" placeholder="Price" type="number" step="0.01" value="50000" />
+      <button id="btnBuy">Test BUY</button>
+      <button id="btnSell">Test SELL</button>
+      <div id="testMsg"></div>
+    </div>
+    <p style="color:#93a4c4;margin-top:8px;">This sends a webhook to <code>/webhook</code> so you can confirm trades appear below.</p>
+  </section>
+
+  
+  <section class="card">
+    <h2>Multi‑Coin Demo</h2>
+    <p>Prove it works for any crypto in paper mode. Click a button to place sample orders for <strong>BTCUSD, ETHUSD, SOLUSD</strong>.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="btnDemoBuy">Demo: Buy 3 coins</button>
+      <button id="btnDemoCloseAll">Demo: Close all</button>
+      <div id="demoMsg" style="min-width:160px;"></div>
+    </div>
+    <small style="color:#93a4c4">Uses <code>/webhook</code> with your passphrase (if set). Prices are demo values.</small>
+  </section>
+
+  <section class="card">
+    <h2>Trades</h2>
+    <table id="trades">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Symbol</th>
+          <th>Side</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>PNL/Proceeds</th>
+          <th>Order ID</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Auto-refresh every 5s. Paper mode by default.</p>
+  </footer>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
